@@ -1,18 +1,14 @@
 import { getFinalPrice } from '../utils/productUtils'
 
-const priceFormat = new Intl.NumberFormat('ru-RU', {
-  style: 'currency',
-  currency: 'RUB',
-  maximumFractionDigits: 0,
-})
+import { money } from '../utils/money'
 
 export default function ProductPrice({ product }) {
   return (
     <div className="price">
-      <strong>{priceFormat.format(getFinalPrice(product))}</strong>
+      <strong>{money.format(getFinalPrice(product))}</strong>
       {product.discountPercent > 0 && (
         <>
-          <del>{priceFormat.format(product.price)}</del>
+          <del>{money.format(product.price)}</del>
           <span>−{product.discountPercent}%</span>
         </>
       )}
