@@ -35,20 +35,87 @@ h1 {
 
 .hero a:hover { background: #084779; }
 
-h2 {
+.catalog-heading {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
   gap: 12px;
   align-items: center;
-  font-size: clamp(1.6rem, 3vw, 2rem);
   padding: 36px 0 22px;
 }
 
-h2 span {
+h2 { font-size: clamp(1.6rem, 3vw, 2rem); }
+
+.catalog-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: .94rem;
+}
+
+.catalog-counts span:last-child {
   color: #165682;
+  border-left: 1px solid #a8c1d2;
+  padding-left: 12px;
+}
+
+.catalog-controls {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 24px;
+}
+
+.catalog-controls label {
+  font-size: .9rem;
+  font-weight: bold;
+  min-width: 0;
+}
+
+.catalog-controls input, .catalog-controls select, #catalog button {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 10px;
+  border: 1px solid #afc4d4;
+  background: white;
+  padding: 0 12px;
+  color: inherit;
+  font: 1rem Arial, sans-serif;
+  margin-top: 6px;
+}
+
+#catalog button {
+  cursor: pointer;
+  font-weight: bold;
+  color: #075e9b;
   background: #dfedf8;
-  padding: 5px 10px;
-  font-size: 1rem;
-  border-radius: 16px;
+  border: none;
+}
+
+#catalog .product-card button {
+  margin-top: 16px;
+  background: #075e9b;
+  color: white;
+}
+
+#catalog button:enabled:hover {
+  color: white;
+  background: #084779;
+}
+
+#catalog button:disabled {
+  cursor: not-allowed;
+  background: #eaf0f4;
+  color: #516475;
+}
+
+@media (max-width: 950px) {
+  .catalog-controls { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 540px) {
+  .catalog-controls { grid-template-columns: 1fr; gap: 10px; }
 }
 
 .products-grid {
