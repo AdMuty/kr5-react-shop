@@ -1,0 +1,17 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 1rem/1.5 Arial, sans-serif;
+  background: #f5f8fb;
+  color: #102c47;
+}
+
+#root {
+  width: min(1160px, 92%);
+  margin: auto;
+  padding-bottom: 4rem;
+}
+
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.15; }
