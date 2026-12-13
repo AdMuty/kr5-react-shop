@@ -1,3 +1,4 @@
+import useShop from '../hooks/useShop'
 import { Button } from '@mui/material'
 import { Link, useParams } from 'react-router-dom'
 import ProductPrice from '../components/ProductPrice'
@@ -7,6 +8,7 @@ import useProducts from '../hooks/useProducts'
 import LoadStatus from '../components/LoadStatus'
 
 export default function ProductPage() {
+  const { add } = useShop()
   const { productId } = useParams()
   const { data: product, isLoading, error, retry } = useProducts(productId)
 
@@ -49,7 +51,8 @@ export default function ProductPage() {
           {product.isAvailable ? (
             <>
               <strong className="available">Есть места</strong>
-              <Button variant="contained" component={Link} to="/order">Оставить заявку</Button>
+              <Button variant="contained" onClick={() => add(product)}>В корзину</Button>
+              <Button component={Link} to={`/order?tour=${product.id}`}>Оставить заявку</Button>
             </>
           ) : (
             <strong className="sold-out">Мест нет</strong>
