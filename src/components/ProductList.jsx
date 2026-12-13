@@ -1,8 +1,9 @@
+import { Alert } from '@mui/material'
 import ProductCard from './ProductCard'
 
 export default function ProductList({ products, onAddToCart }) {
   if (!products.length) {
-    return <p>По выбранным условиям туры не найдены. Измените запрос или выберите другой регион.</p>
+    return <Alert severity="info">По выбранным условиям туры не найдены. Измените запрос или выберите другой регион.</Alert>
   }
 
   return (

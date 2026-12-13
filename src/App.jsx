@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import HomePage from './pages/HomePage'
 import ProductPage from './pages/ProductPage'
@@ -6,8 +6,10 @@ import CartPage from './pages/CartPage'
 import NotFoundPage from './pages/NotFoundPage'
 import Header from './components/Header'
 import CatalogPage from './pages/CatalogPage'
-import OrderPage from './pages/OrderPage'
+
 import './App.css'
+
+const OrderPage = lazy(() => import('./pages/OrderPage'))
 
 export default function App() {
   const { pathname } = useLocation()
@@ -26,7 +28,11 @@ export default function App() {
           <Route path="/catalog" element={<CatalogPage />} />
           <Route path="/catalog/:productId" element={<ProductPage />} />
           <Route path="/cart" element={<CartPage />} />
-          <Route path="/order" element={<OrderPage />} />
+          <Route path="/order" element={
+            <Suspense fallback={<h1>Заявка на консультацию</h1>}>
+              <OrderPage />
+            </Suspense>
+          } />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

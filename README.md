@@ -63,6 +63,20 @@ TURIST bezgranits — одностраничная версия туристич
 
 Для подключения серверных маршрутов `GET /api/products` и `GET /api/products/:id` достаточно изменить функции загрузки при сохранении формата данных.
 
+## Практическая работа №24
+
+Интерфейс переведён на Material UI с пакетами `@emotion/react`, `@emotion/styled` и `@mui/icons-material`. В `main.jsx` подключены `ThemeProvider` и `CssBaseline`. Палитра, типографика и стили кнопок определены в `src/theme/muiTheme.js`.
+
+| Раздел | Компоненты Material UI |
+|---|---|
+| Шапка и навигация | `AppBar`, `Toolbar`, `Box`, `Button` |
+| Карточки туров | `Card`, `CardMedia`, `CardContent`, `CardActions`, `Chip`, `Typography`, `Stack` |
+| Поиск и фильтры | `TextField`, `FormControl`, `InputLabel`, `Select`, `MenuItem` |
+| Заявка | `Paper`, `TextField`, `Button`, `Alert` |
+| Загрузка, ошибки и пустая выдача | `CircularProgress`, `Alert` |
+
+Поля формы управляются через React. Свойства `error` и `helperText` показывают ошибки рядом с полями. Маршрутизация, загрузка данных и сохранение черновика сохранены. Фильтры и страница заявки загружаются по мере необходимости через `lazy` и `Suspense`.
+
 ## Запуск
 
 ```sh
@@ -102,6 +116,8 @@ kr5-react-shop/
 │   │   ├── NotFoundPage.jsx
 │   │   ├── OrderPage.jsx
 │   │   └── ProductPage.jsx
+│   ├── theme/
+│   │   └── muiTheme.js
 │   ├── utils/
 │   │   ├── formValidation.js
 │   │   ├── productUtils.js
