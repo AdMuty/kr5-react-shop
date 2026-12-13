@@ -1,3 +1,4 @@
+import { Alert, Button, Paper, Stack } from '@mui/material'
 import { useEffect, useRef, useState } from 'react'
 import FormField from '../components/FormField'
 import { validateOrderForm } from '../utils/formValidation'
@@ -58,25 +59,27 @@ export default function OrderPage() {
   }
 
   return (
-    <section id="order" className="order-page" aria-labelledby="order-title">
+    <Paper component="section" elevation={0} id="order" className="order-page" aria-labelledby="order-title">
       <div>
         <h1 id="order-title">Заявка на консультацию</h1>
         <p>Укажите направление и удобные даты поездки в комментарии.</p>
         <p>Это учебная форма. Используйте вымышленные данные. Черновик сохраняется в этом браузере.</p>
       </div>
-      <form noValidate onSubmit={handleSubmit}>
+      <Stack component="form" spacing={2.5} noValidate onSubmit={handleSubmit}>
         <FormField {...field('name')} label="Имя" required autoComplete="name" />
         <FormField {...field('email')} label="Электронная почта" type="email" required autoComplete="email" />
         <FormField {...field('phone')} label="Телефон" type="tel" required autoComplete="tel" />
         <FormField {...field('comment')} label="Комментарий (необязательно)" as="textarea"
           placeholder="Например, хочу на Бали в мае на 10 дней" />
         <div className="form-actions">
-          <button type="submit">Отправить заявку</button>
-          <button type="button" onClick={() => resetForm('Поля очищены.')}>Очистить черновик</button>
+          <Button type="submit" variant="contained">Отправить заявку</Button>
+          <Button type="button" variant="outlined" onClick={() => resetForm('Поля очищены.')}>Очистить черновик</Button>
         </div>
-        <div role="status">{message}</div>
-        <p ref={storageWarning} hidden role="alert">Не удалось обновить черновик в браузере.</p>
-      </form>
-    </section>
+        {message && <Alert severity={isSubmitted ? 'error' : 'success'} role="status">{message}</Alert>}
+        <div ref={storageWarning} hidden>
+          <Alert severity="warning">Не удалось обновить черновик в браузере.</Alert>
+        </div>
+      </Stack>
+    </Paper>
   )
 }

@@ -1,3 +1,4 @@
+import { Button } from '@mui/material'
 import { Link, useParams } from 'react-router-dom'
 import ProductPrice from '../components/ProductPrice'
 import { useEffect } from 'react'
@@ -30,7 +31,7 @@ export default function ProductPage() {
     return (
       <section className="info-page">
         <h1>Тур не найден</h1>
-        <Link className="button-link" to="/catalog">Вернуться в каталог</Link>
+        <Button variant="contained" component={Link} to="/catalog">Вернуться в каталог</Button>
       </section>
     )
   }
@@ -48,7 +49,7 @@ export default function ProductPage() {
           {product.isAvailable ? (
             <>
               <strong className="available">Есть места</strong>
-              <Link className="button-link" to="/order">Оставить заявку</Link>
+              <Button variant="contained" component={Link} to="/order">Оставить заявку</Button>
             </>
           ) : (
             <strong className="sold-out">Мест нет</strong>

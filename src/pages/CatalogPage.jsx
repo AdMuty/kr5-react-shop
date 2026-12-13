@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom'
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { readStored, saveStored } from '../utils/storage'
-import CatalogControls from '../components/CatalogControls'
 import ProductList from '../components/ProductList'
 import LoadStatus from '../components/LoadStatus'
 import useProducts from '../hooks/useProducts'
 import { getPreparedProducts } from '../utils/productUtils'
 
+const CatalogControls = lazy(() => import('../components/CatalogControls'))
 const countKey = 'kr5-react-shop-added-count'
 
 export default function CatalogPage() {
@@ -40,14 +40,16 @@ export default function CatalogPage() {
         </div>
         <Link className="order-link" to="/order">Оставить заявку →</Link>
       </div>
-      <CatalogControls
-        searchQuery={searchQuery}
-        selectedCategory={selectedCategory}
-        sortType={sortType}
-        onSearchChange={setSearchQuery}
-        onCategoryChange={setSelectedCategory}
-        onSortChange={setSortType}
-      />
+      <Suspense fallback={<p role="status">Загружаем фильтры…</p>}>
+        <CatalogControls
+          searchQuery={searchQuery}
+          selectedCategory={selectedCategory}
+          sortType={sortType}
+          onSearchChange={setSearchQuery}
+          onCategoryChange={setSelectedCategory}
+          onSortChange={setSortType}
+        />
+      </Suspense>
       {isLoading || error ? (
         <LoadStatus error={error} retry={retry} />
       ) : (

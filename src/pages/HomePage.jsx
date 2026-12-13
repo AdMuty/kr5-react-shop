@@ -1,3 +1,4 @@
+import { Button } from '@mui/material'
 import { Link } from 'react-router-dom'
 import ProductList from '../components/ProductList'
 import LoadStatus from '../components/LoadStatus'
@@ -14,7 +15,7 @@ export default function HomePage() {
       <section className="hero">
         <h1>Куда отправимся?</h1>
         <p>От улиц Парижа до пляжей Бали</p>
-        <Link className="button-link" to="/catalog">Смотреть туры →</Link>
+        <Button variant="contained" component={Link} to="/catalog">Смотреть туры →</Button>
       </section>
       <section>
         <h2 className="catalog-heading">Туры со скидкой</h2>
