@@ -15,7 +15,7 @@ export default function ProductCard({ product }) {
   return (
     <Card component="article" elevation={0} sx={{
       position: 'relative', display: 'flex', flexDirection: 'column', borderRadius: 1.5,
-      boxShadow: '0 4px 20px #193c6010',
+      border: '1px solid #cddde6', boxShadow: '0 5px 18px #163a520a',
     }}>
       <IconButton aria-label={saved ? "Убрать из избранного" : "В избранное"} aria-pressed={saved}
         onClick={() => toggleFavorite(id)} color={saved ? "error" : "primary"}
@@ -40,9 +40,9 @@ export default function ProductCard({ product }) {
       </CardContent>
       <CardActions disableSpacing sx={{ px: 2.5, pt: 0, pb: 2.5, gap: 1, flexWrap: 'wrap' }}>
         <Button component={Link} to={`/catalog/${id}`} aria-label={`Подробнее: ${title}`}
-          variant="outlined" sx={{ flex: '1 1 110px', px: 1 }}>Подробнее</Button>
+          variant="contained" sx={{ flex: '1 1 110px', px: 1 }}>Подробнее</Button>
 
-          <Button variant="contained" disabled={!isAvailable} sx={{ flex: '1 1 110px', px: 1 }}
+          <Button variant="outlined" disabled={!isAvailable} sx={{ flex: '1 1 110px', px: 1 }}
             aria-label={isAvailable ? `Добавить: ${title}` : `Нет мест: ${title}`}
             onClick={() => add(product)}>
             {isAvailable ? 'В корзину' : 'Нет мест'}

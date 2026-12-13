@@ -2,13 +2,14 @@ import { Button, FormControl, InputLabel, Select, MenuItem, TextField } from '@m
 import { regions } from '../data/regions'
 
 export default function CatalogControls({
-  searchQuery, selectedCategory, sortType,
+  searchQuery, selectedCategory, sortType, range, onRangeChange,
   onSearchChange, onCategoryChange, onSortChange,
 }) {
   function resetControls() {
     onSearchChange('')
     onCategoryChange('all')
     onSortChange('default')
+    onRangeChange({ min: '', max: '' })
   }
 
   return (
@@ -35,6 +36,18 @@ export default function CatalogControls({
           <MenuItem value="title-asc">По названию А–Я</MenuItem>
         </Select>
       </FormControl>
+      <fieldset>
+        <legend>Цена за человека, ₽</legend>
+        <div className="price-range">
+          {['min', 'max'].map(key => (
+            <TextField key={key} label={key === 'min' ? 'От' : 'До'} value={range[key]}
+              slotProps={{ htmlInput: { inputMode: 'numeric', maxLength: 9 } }}
+              onChange={event => onRangeChange({ ...range, [key]: event.target.value.replace(/\D/g, '') })} />
+          ))}
+        </div>
+        {range.max !== '' && Number(range.min) > Number(range.max) &&
+          <small role="alert">Минимальная цена выше максимальной.</small>}
+      </fieldset>
       <Button variant="outlined" onClick={resetControls}>Сбросить</Button>
     </div>
   )

@@ -17,6 +17,7 @@ export async function getProducts(options = {}) {
   }
   return products.map(product => ({
     ...product,
+    detailImage: product.detailImage ? import.meta.env.BASE_URL + product.detailImage : undefined,
     image: product.image?.startsWith('/images/')
       ? import.meta.env.BASE_URL + product.image.slice(1)
       : product.image,
