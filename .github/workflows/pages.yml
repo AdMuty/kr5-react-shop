@@ -44,3 +44,5 @@ jobs:
       - name: Publish site
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          timeout: 1800000
