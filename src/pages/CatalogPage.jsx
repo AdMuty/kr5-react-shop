@@ -1,14 +1,24 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { readStored, saveStored } from '../utils/storage'
 import CatalogControls from '../components/CatalogControls'
 import ProductList from '../components/ProductList'
 import { products } from '../data/products'
 import { getPreparedProducts } from '../utils/productUtils'
 
+const countKey = 'kr5-react-shop-added-count'
+
 export default function CatalogPage() {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [sortType, setSortType] = useState('default')
-  const [addedCount, setAddedCount] = useState(0)
+  const [addedCount, setAddedCount] = useState(() => {
+    const count = readStored(countKey)
+    return Number.isSafeInteger(count) && count >= 0 ? count : 0
+  })
+
+  useEffect(() => {
+    saveStored(countKey, addedCount)
+  }, [addedCount])
 
   const visibleProducts = getPreparedProducts(products, searchQuery, selectedCategory, sortType)
 
@@ -25,6 +35,7 @@ export default function CatalogPage() {
           <span>Найдено туров: <strong>{visibleProducts.length}</strong></span>
           <span>Добавлено: <strong>{addedCount}</strong></span>
         </div>
+        <a className="order-link" href="#order">Оставить заявку ↓</a>
       </div>
       <CatalogControls
         searchQuery={searchQuery}
