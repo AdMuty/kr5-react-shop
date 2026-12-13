@@ -4,7 +4,7 @@ import useShop from '../hooks/useShop'
 import ProductList from '../components/ProductList'
 import LoadStatus from '../components/LoadStatus'
 import useProducts from '../hooks/useProducts'
-import { getPreparedProducts } from '../utils/productUtils'
+import { getPreparedProducts, getFinalPrice } from '../utils/productUtils'
 
 const CatalogControls = lazy(() => import('../components/CatalogControls'))
 
@@ -14,8 +14,12 @@ export default function CatalogPage() {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [sortType, setSortType] = useState('default')
+  const [range, setRange] = useState({ min: '', max: '' })
+  const [expanded, setExpanded] = useState(false)
   const { count } = useShop()
   const visibleProducts = getPreparedProducts(products, searchQuery, selectedCategory, sortType)
+    .filter(tour => getFinalPrice(tour) >= Number(range.min) &&
+      (range.max === '' || getFinalPrice(tour) <= Number(range.max)))
 
   return (
     <section id="catalog" aria-labelledby="products-title">
@@ -27,21 +31,33 @@ export default function CatalogPage() {
         </div>
         <Link className="order-link" to="/order">Оставить заявку →</Link>
       </div>
-      <Suspense fallback={<p role="status">Загружаем фильтры…</p>}>
-        <CatalogControls
-          searchQuery={searchQuery}
-          selectedCategory={selectedCategory}
-          sortType={sortType}
-          onSearchChange={setSearchQuery}
-          onCategoryChange={setSelectedCategory}
-          onSortChange={setSortType}
-        />
-      </Suspense>
-      {isLoading || error ? (
-        <LoadStatus error={error} retry={retry} />
-      ) : (
-        <ProductList products={visibleProducts} />
-      )}
+      <div className="catalog-layout">
+        <aside className="filters">
+          <button type="button" className="filter-toggle" aria-expanded={expanded}
+            aria-controls="filters" onClick={() => setExpanded(!expanded)}>
+            {expanded ? 'Скрыть фильтры' : 'Показать фильтры'}
+          </button>
+          <div id="filters" className={expanded ? 'expanded' : ''}>
+            <Suspense fallback={<p role="status">Загружаем фильтры…</p>}>
+              <CatalogControls
+                searchQuery={searchQuery}
+                selectedCategory={selectedCategory}
+                sortType={sortType}
+                range={range}
+                onRangeChange={setRange}
+                onSearchChange={setSearchQuery}
+                onCategoryChange={setSelectedCategory}
+                onSortChange={setSortType}
+              />
+            </Suspense>
+          </div>
+        </aside>
+        {isLoading || error ? (
+          <LoadStatus error={error} retry={retry} />
+        ) : (
+          <ProductList products={visibleProducts} />
+        )}
+      </div>
     </section>
   )
 }

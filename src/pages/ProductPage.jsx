@@ -59,6 +59,32 @@ export default function ProductPage() {
           )}
         </div>
       </article>
+      {product.overview && (
+        <section className="section tour-program">
+          <div className="tour-intro">
+            <img src={product.detailImage} alt={product.detailImageAlt} />
+            <div>
+              <h2>{product.country}</h2>
+              <p>{product.overview}</p>
+              <p><strong>Формат тура:</strong> {product.travelStyle}</p>
+              <p><strong>Проживание:</strong> {product.accommodation}</p>
+              <p><strong>Питание:</strong> {product.meals}</p>
+            </div>
+          </div>
+          <h2>Программа поездки</h2>
+          <ul>{product.program.map(day => <li key={day}>{day}</li>)}</ul>
+          <div className="tour-costs">
+            <div>
+              <h3>В стоимость входит</h3>
+              <ul>{product.included.map(line => <li key={line}>{line}</li>)}</ul>
+            </div>
+            <div>
+              <h3>Оплачивается отдельно</h3>
+              <ul>{product.notIncluded.map(line => <li key={line}>{line}</li>)}</ul>
+            </div>
+          </div>
+        </section>
+      )}
     </section>
   )
 }

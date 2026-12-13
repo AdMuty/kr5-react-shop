@@ -1,17 +1,141 @@
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font: 1rem/1.5 Arial, sans-serif;
-  background: #f5f8fb;
-  color: #102c47;
+:root {
+  --sea: #075a91;
+  --deep: #06416a;
+  --border: #cddde6;
+  --panel: rgb(255 255 255 / 96%);
+  --width: 1100px;
 }
 
-#root {
-  width: min(1160px, 92%);
-  margin: auto;
-  padding-bottom: 4rem;
+html { scroll-padding-top: 100px; }
+body { isolation: isolate; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(#ffffff24, #ffffff24),
+    url('/images/travel-background.webp') center bottom / cover no-repeat;
 }
 
+#root { display: flex; flex-direction: column; min-height: 100vh; }
+main { width: min(var(--width), 100% - 32px); margin: 24px auto 32px; flex: 1; }
+main:focus { outline: none; }
 h1, h2, h3, p { margin: 0; }
-h1, h2, h3 { line-height: 1.15; }
+h1, h2, h3 { line-height: 1.2; }
+a { color: var(--sea); }
+.skip-link { position: fixed; top: -100px; left: 12px; z-index: 1300; background: white; padding: 12px; }
+.skip-link:focus { top: 8px; }
+
+header.site-header {
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 4px 24px #163a5210;
+}
+.site-header .header-inner {
+  width: min(var(--width), 100%);
+  margin: auto;
+  padding: 16px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.brand { color: var(--deep); font-weight: 700; text-decoration: none; letter-spacing: .025em; }
+.site-header nav { display: flex; gap: 4px; }
+.site-header nav a { padding-inline: 14px; font-weight: 400; }
+.site-header nav a.active { background: var(--sea); color: white; }
+.site-header .menu-toggle, .filter-toggle { display: none; }
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 430px;
+  padding: clamp(28px, 5vw, 64px) clamp(20px, 4vw, 48px);
+  background: linear-gradient(90deg, #fffffff0, #ffffffe0 48%, #ffffff15),
+    url('/images/hero-coast.webp') center bottom / cover;
+  border: 1px solid #d2e1e8;
+  border-radius: 22px;
+  box-shadow: 0 16px 48px #163a5214;
+}
+
+.hero h1 { max-width: 720px; font-size: clamp(28px, 3.2vw, 44px); line-height: 1.15; }
+.hero p { max-width: 620px; color: #354e60; margin: 20px 0 28px; }
+.section, .catalog-heading, .filters, .product-details, .info-page, .order-page, .cart-row, .cart-summary {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 12px 36px #163a520c;
+}
+
+.section { padding: clamp(20px, 3vw, 32px); }
+.section:not(:first-child), .aside-info { margin-top: 32px; }
+.section h2, .section h1, .catalog-heading h1 { color: var(--deep); }
+.section > h2, .section > h1, .section-heading { margin-bottom: 22px; }
+.section h2 { font-size: 1.5rem; }
+.section-heading { display: flex; gap: 8px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+.advantages-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.advantages-grid article {
+  padding: 24px;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 5px 18px #163a520a;
+}
+.advantages-grid h3, .tour-costs h3 { font-size: 18px; color: var(--sea); margin-bottom: 8px; }
+.advantages-grid p { color: #526573; }
+.aside-info { border-left: 4px solid var(--sea); padding: 20px; background: #f0f6f8f5; border-radius: 0 14px 14px 0; }
+.aside-info h2 { font-size: 1.25rem; }
+.aside-info p, .aside-info strong { display: block; margin: 12px 0; }
+.map { display: block; width: 100%; height: 380px; border: 0; border-radius: 12px; }
+.site-footer { background: #17394b; color: #f0f6f8; padding: 26px 16px; text-align: center; font-size: .9rem; }
+.site-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin-bottom: 14px; }
+.site-footer a { color: white; }
+.site-footer .scroll-top { position: fixed; right: 16px; bottom: 16px; font-size: 22px; }
+
+main .catalog-heading { padding: 18px 24px; margin-bottom: 24px; }
+.catalog-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; align-items: start; }
+.filters { padding: 20px; position: sticky; top: 96px; max-height: calc(100dvh - 112px); overflow: auto; }
+.catalog-controls { display: grid; gap: 20px; padding-top: 6px; }
+.catalog-controls > fieldset { padding: 0; margin: 0; min-width: 0; border: 0; }
+.catalog-controls legend { font-weight: bold; margin-bottom: 12px; }
+.price-range { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.catalog-layout .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.products-grid article:hover { box-shadow: 0 10px 28px #163a521a; }
+.price strong { color: var(--deep); }
+.product-page > .order-link { background: var(--panel); padding: 10px 18px; border-radius: 10px; }
+.tour-intro, .tour-costs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.tour-intro { grid-template-columns: minmax(200px, 320px) 1fr; margin-bottom: 26px; }
+.tour-intro img { width: 100%; border-radius: 12px; }
+.tour-intro p { margin-top: 10px; }
+.tour-program ul { padding-left: 20px; line-height: 1.7; }
+.tour-costs { margin-top: 24px; }
+
+@media (max-width: 960px) {
+  .site-header .menu-toggle { display: inline-flex; }
+  .site-header nav { display: none; width: 100%; padding-top: 12px; max-height: 60dvh; overflow: auto; }
+  .site-header nav.expanded { display: grid; }
+  .advantages-grid { grid-template-columns: repeat(2, 1fr); }
+  .catalog-layout { grid-template-columns: minmax(0, 1fr); }
+  .filters { position: static; max-height: none; padding: 12px 16px; }
+  .filter-toggle { display: block; background: white; color: var(--sea); border: 1px solid var(--sea);
+    width: 100%; border-radius: 9px; padding: 10px; font: inherit; font-weight: bold; cursor: pointer; }
+  #filters:not(.expanded) { display: none; }
+  .catalog-controls { padding-top: 24px; }
+}
+
+@media (max-width: 767px) {
+  main { width: calc(100% - 24px); }
+  .hero {
+    min-height: 440px;
+    background-image: linear-gradient(#fffffff5, #ffffffd9 65%, #ffffff35), url('/images/hero-coast.webp');
+  }
+  .section { padding: 20px 16px; }
+  .advantages-grid, .tour-intro, .tour-costs, .catalog-layout .products-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .tour-intro img { max-width: 320px; }
+}
+@media print {
+  body::before, .site-footer .scroll-top { display: none; }
+  header.site-header { position: static; }
+  .hero { background: white; }
+}
