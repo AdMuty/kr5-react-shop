@@ -1,6 +1,5 @@
 import Header from './components/Header'
-import ProductList from './components/ProductList'
-import { products } from './data/products'
+import CatalogPage from './pages/CatalogPage'
 import './App.css'
 
 export default function App() {
@@ -8,7 +7,7 @@ export default function App() {
     <>
       <Header />
       <main>
-        <ProductList products={products} />
+        <CatalogPage />
       </main>
     </>
   )

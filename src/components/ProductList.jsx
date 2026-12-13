@@ -1,18 +1,15 @@
 import ProductCard from './ProductCard'
 
-export default function ProductList({ products }) {
+export default function ProductList({ products, onAddToCart }) {
+  if (!products.length) {
+    return <p>По выбранным условиям туры не найдены. Измените запрос или выберите другой регион.</p>
+  }
+
   return (
-    <section id="catalog" aria-labelledby="products-title">
-      <h2 id="products-title">Каталог туров <span>{products.length}</span></h2>
-      {products.length === 0 ? (
-        <p>Туры не найдены.</p>
-      ) : (
-        <div className="products-grid">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      )}
-    </section>
+    <div className="products-grid">
+      {products.map(product => (
+        <ProductCard key={product.id} product={product} onAddToCart={onAddToCart} />
+      ))}
+    </div>
   )
 }
