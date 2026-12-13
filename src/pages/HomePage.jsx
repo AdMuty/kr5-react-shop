@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom'
 import ProductList from '../components/ProductList'
-import { products } from '../data/products'
+import LoadStatus from '../components/LoadStatus'
+import useProducts from '../hooks/useProducts'
 
 export default function HomePage() {
+  const { data: products = [], isLoading, error, retry } = useProducts()
   const offers = products.filter(tour => tour.isAvailable && tour.discountPercent > 0)
     .sort((a, b) => b.discountPercent - a.discountPercent)
     .slice(0, 3)
@@ -16,7 +18,9 @@ export default function HomePage() {
       </section>
       <section>
         <h2 className="catalog-heading">Туры со скидкой</h2>
-        <ProductList products={offers} />
+        {isLoading || error ? (
+          <LoadStatus error={error} retry={retry} />
+        ) : <ProductList products={offers} />}
       </section>
     </>
   )

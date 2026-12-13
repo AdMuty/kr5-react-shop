@@ -1,4 +1,4 @@
-import { regions } from '../data/products'
+import { regions } from '../data/regions'
 
 export default function CatalogControls({
   searchQuery, selectedCategory, sortType,
