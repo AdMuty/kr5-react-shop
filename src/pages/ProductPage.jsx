@@ -1,11 +1,30 @@
 import { Link, useParams } from 'react-router-dom'
 import ProductPrice from '../components/ProductPrice'
-import { products, regions } from '../data/products'
+import { useEffect } from 'react'
+import { regions } from '../data/regions'
+import useProducts from '../hooks/useProducts'
+import LoadStatus from '../components/LoadStatus'
 
 export default function ProductPage() {
   const { productId } = useParams()
-  const id = Number(productId)
-  const product = products.find(item => item.id === id && String(id) === productId)
+  const { data: product, isLoading, error, retry } = useProducts(productId)
+
+  useEffect(() => {
+    if (!isLoading) {
+      const title = error ? 'Ошибка загрузки' : product?.title ?? 'Тур не найден'
+      document.title = `${title} — TURIST bezgranits`
+    }
+  }, [product, isLoading, error])
+
+  if (isLoading || error) {
+    return (
+      <section className="product-page">
+        <Link className="order-link" to="/catalog">← Назад в каталог</Link>
+        <h1 className="catalog-heading">Информация о туре</h1>
+        <LoadStatus error={error} retry={retry} />
+      </section>
+    )
+  }
 
   if (!product) {
     return (

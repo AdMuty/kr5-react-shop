@@ -3,12 +3,14 @@ import { useEffect, useState } from 'react'
 import { readStored, saveStored } from '../utils/storage'
 import CatalogControls from '../components/CatalogControls'
 import ProductList from '../components/ProductList'
-import { products } from '../data/products'
+import LoadStatus from '../components/LoadStatus'
+import useProducts from '../hooks/useProducts'
 import { getPreparedProducts } from '../utils/productUtils'
 
 const countKey = 'kr5-react-shop-added-count'
 
 export default function CatalogPage() {
+  const { data: products = [], isLoading, error, retry } = useProducts()
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [sortType, setSortType] = useState('default')
@@ -33,7 +35,7 @@ export default function CatalogPage() {
       <div className="catalog-heading">
         <h1 id="products-title">Каталог туров</h1>
         <div className="catalog-counts" role="status">
-          <span>Найдено туров: <strong>{visibleProducts.length}</strong></span>
+          <span>Найдено туров: <strong>{isLoading || error ? '—' : visibleProducts.length}</strong></span>
           <span>Добавлено: <strong>{addedCount}</strong></span>
         </div>
         <Link className="order-link" to="/order">Оставить заявку →</Link>
@@ -46,7 +48,11 @@ export default function CatalogPage() {
         onCategoryChange={setSelectedCategory}
         onSortChange={setSortType}
       />
-      <ProductList products={visibleProducts} onAddToCart={handleAddToCart} />
+      {isLoading || error ? (
+        <LoadStatus error={error} retry={retry} />
+      ) : (
+        <ProductList products={visibleProducts} onAddToCart={handleAddToCart} />
+      )}
     </section>
   )
 }
