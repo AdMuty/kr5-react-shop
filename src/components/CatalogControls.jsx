@@ -1,3 +1,5 @@
+import { regions } from '../data/products'
+
 export default function CatalogControls({
   searchQuery, selectedCategory, sortType,
   onSearchChange, onCategoryChange, onSortChange,
@@ -23,10 +25,9 @@ export default function CatalogControls({
         Регион
         <select value={selectedCategory} onChange={event => onCategoryChange(event.target.value)}>
           <option value="all">Все регионы</option>
-          <option value="asia">Азия</option>
-          <option value="america">Америка</option>
-          <option value="africa">Африка</option>
-          <option value="europe">Европа</option>
+          {Object.entries(regions).map(([key, label]) => (
+            <option key={key} value={key}>{label}</option>
+          ))}
         </select>
       </label>
       <label>

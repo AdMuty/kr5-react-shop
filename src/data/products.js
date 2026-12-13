@@ -1,3 +1,10 @@
+export const regions = {
+  asia: 'Азия',
+  america: 'Америка',
+  africa: 'Африка',
+  europe: 'Европа',
+}
+
 export const products = [
   {
     id: 1,

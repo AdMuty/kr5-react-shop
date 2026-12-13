@@ -60,7 +60,7 @@ export default function OrderPage() {
   return (
     <section id="order" className="order-page" aria-labelledby="order-title">
       <div>
-        <h2 id="order-title">Заявка на консультацию</h2>
+        <h1 id="order-title">Заявка на консультацию</h1>
         <p>Укажите направление и удобные даты поездки в комментарии.</p>
         <p>Это учебная форма. Используйте вымышленные данные. Черновик сохраняется в этом браузере.</p>
       </div>

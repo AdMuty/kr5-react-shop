@@ -1,15 +1,34 @@
+import { useEffect } from 'react'
+import { Route, Routes, useLocation } from 'react-router-dom'
+import HomePage from './pages/HomePage'
+import ProductPage from './pages/ProductPage'
+import CartPage from './pages/CartPage'
+import NotFoundPage from './pages/NotFoundPage'
 import Header from './components/Header'
 import CatalogPage from './pages/CatalogPage'
 import OrderPage from './pages/OrderPage'
 import './App.css'
 
 export default function App() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    const heading = document.querySelector('main h1')?.textContent
+    document.title = heading ? `${heading} — TURIST bezgranits` : 'TURIST bezgranits'
+  }, [pathname])
+
   return (
     <>
       <Header />
       <main>
-        <CatalogPage />
-        <OrderPage />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/catalog" element={<CatalogPage />} />
+          <Route path="/catalog/:productId" element={<ProductPage />} />
+          <Route path="/cart" element={<CartPage />} />
+          <Route path="/order" element={<OrderPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
       </main>
     </>
   )

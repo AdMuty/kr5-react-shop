@@ -34,6 +34,21 @@ TURIST bezgranits — одностраничная версия туристич
 
 Для проверки используйте вымышленные данные. В режиме разработки заявка выводится в консоль браузера через `console.table`. Серверная отправка не подключена.
 
+## Практическая работа №22
+
+Установлен `react-router-dom`. В `main.jsx` приложение обёрнуто в `BrowserRouter`. Компоненты `Routes` и `Route` в `App.jsx` выбирают страницу по адресу.
+
+| Маршрут | Компонент | Назначение |
+|---|---|---|
+| `/` | `HomePage` | Главная страница с предложениями со скидкой |
+| `/catalog` | `CatalogPage` | Поиск, фильтрация и сортировка туров |
+| `/catalog/:productId` | `ProductPage` | Информация о выбранном туре |
+| `/cart` | `CartPage` | Заготовка корзины |
+| `/order` | `OrderPage` | Заявка на консультацию |
+| `*` | `NotFoundPage` | Страница 404 для неизвестных адресов |
+
+`NavLink` выделяет активный раздел меню. Ссылки `Link` открывают страницы внутри приложения без перезагрузки документа. На странице тура `useParams` возвращает параметр `productId`. Он преобразуется в число для поиска по идентификатору. Если тур отсутствует, выводится сообщение «Тур не найден» и ссылка на каталог.
+
 ## Запуск
 
 ```sh
@@ -56,12 +71,17 @@ kr5-react-shop/
 │   │   ├── FormField.jsx
 │   │   ├── Header.jsx
 │   │   ├── ProductCard.jsx
-│   │   └── ProductList.jsx
+│   │   ├── ProductList.jsx
+│   │   └── ProductPrice.jsx
 │   ├── data/
 │   │   └── products.js
 │   ├── pages/
+│   │   ├── CartPage.jsx
 │   │   ├── CatalogPage.jsx
-│   │   └── OrderPage.jsx
+│   │   ├── HomePage.jsx
+│   │   ├── NotFoundPage.jsx
+│   │   ├── OrderPage.jsx
+│   │   └── ProductPage.jsx
 │   ├── utils/
 │   │   ├── formValidation.js
 │   │   ├── productUtils.js

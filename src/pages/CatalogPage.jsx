@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { readStored, saveStored } from '../utils/storage'
 import CatalogControls from '../components/CatalogControls'
@@ -30,12 +31,12 @@ export default function CatalogPage() {
   return (
     <section id="catalog" aria-labelledby="products-title">
       <div className="catalog-heading">
-        <h2 id="products-title">Каталог туров</h2>
+        <h1 id="products-title">Каталог туров</h1>
         <div className="catalog-counts" role="status">
           <span>Найдено туров: <strong>{visibleProducts.length}</strong></span>
           <span>Добавлено: <strong>{addedCount}</strong></span>
         </div>
-        <a className="order-link" href="#order">Оставить заявку ↓</a>
+        <Link className="order-link" to="/order">Оставить заявку →</Link>
       </div>
       <CatalogControls
         searchQuery={searchQuery}
