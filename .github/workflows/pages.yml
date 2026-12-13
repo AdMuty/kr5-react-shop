@@ -27,6 +27,13 @@ jobs:
       - run: npm run lint
       - run: node --test tests/cart.test.js
       - run: npm run build
+      - name: Check static pages and images
+        run: |
+          test -s dist/index.html
+          test -s dist/contacts/index.html
+          test -s dist/images/travel-background.webp
+          test -s dist/products.json
+          cmp dist/index.html dist/catalog/index.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
@@ -44,5 +51,3 @@ jobs:
       - name: Publish site
         id: deployment
         uses: actions/deploy-pages@v5
-        with:
-          timeout: 1800000
