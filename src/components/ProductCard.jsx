@@ -1,14 +1,8 @@
-import { getFinalPrice } from '../utils/productUtils'
-
-const priceFormat = new Intl.NumberFormat('ru-RU', {
-  style: 'currency',
-  currency: 'RUB',
-  maximumFractionDigits: 0,
-})
+import { Link } from 'react-router-dom'
+import ProductPrice from './ProductPrice'
 
 export default function ProductCard({ product, onAddToCart }) {
-  const { title, image, description, price, discountPercent, rating, isAvailable } = product
-  const finalPrice = getFinalPrice(product)
+  const { id, title, image, description, rating, isAvailable } = product
 
   return (
     <article className="product-card">
@@ -24,23 +18,20 @@ export default function ProductCard({ product, onAddToCart }) {
         </div>
         <h3>{title}</h3>
         <p>{description}</p>
-        <div className="price">
-          <strong>{priceFormat.format(finalPrice)}</strong>
-          {discountPercent > 0 && (
-            <>
-              <del>{priceFormat.format(price)}</del>
-              <span>−{discountPercent}%</span>
-            </>
+        <ProductPrice product={product} />
+        <div className="card-actions">
+          <Link to={`/catalog/${id}`} aria-label={`Подробнее: ${title}`}>Подробнее</Link>
+          {onAddToCart && (
+            <button
+              type="button"
+              disabled={!isAvailable}
+              aria-label={isAvailable ? `Добавить: ${title}` : `Нет мест: ${title}`}
+              onClick={() => onAddToCart(product)}
+            >
+              {isAvailable ? 'Добавить' : 'Нет мест'}
+            </button>
           )}
         </div>
-        <button
-          type="button"
-          disabled={!isAvailable}
-          aria-label={isAvailable ? `Добавить: ${title}` : `Нет мест: ${title}`}
-          onClick={() => onAddToCart(product)}
-        >
-          {isAvailable ? 'Добавить' : 'Нет мест'}
-        </button>
       </div>
     </article>
   )
